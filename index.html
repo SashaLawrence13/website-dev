@@ -30,7 +30,8 @@
         if (p) {
           q.delete("p");
           var rest = q.toString();
-          window.history.replaceState(null, "", p + (rest ? "?" + rest : "") + window.location.hash);
+          var base = "%BASE_URL%".replace(/\/$/, "");
+          window.history.replaceState(null, "", base + p + (rest ? "?" + rest : "") + window.location.hash);
         }
       })();
     </script>
