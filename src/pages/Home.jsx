@@ -7,7 +7,7 @@ export default function Home() {
     <div className="home">
       {/* HERO */}
       <section className="hero">
-        <img src="/hero.png" alt="" className="hero-image" />
+        <img src="/hero.webp" alt="" className="hero-image" fetchPriority="high" decoding="async" />
         <div className="hero-overlay"></div>
         <div className="hero-gradient"></div>
         <div className="hero-content">
@@ -108,9 +108,10 @@ export default function Home() {
         <div className="testimonial-grid">
           <div className="testimonial-card">
             <img
-              src="/team/rithik.png"
+              src="/team/rithik.webp"
               alt="Rithik"
               className="testimonial-avatar"
+              loading="lazy"
             />
             <p>
               “MedSensei was instrumental in helping me plan my MCAT study strategy.
@@ -124,9 +125,10 @@ export default function Home() {
 
           <div className="testimonial-card">
             <img
-              src="/team/sarah.png"
+              src="/team/sarah.webp"
               alt="Sarah"
               className="testimonial-avatar"
+              loading="lazy"
             />
             <p>
               "MedSensei helped me prepare for my first traditional interview,
@@ -140,9 +142,10 @@ export default function Home() {
           </div>
           <div className="testimonial-card">
             <img
-              src="/team/ethan.png"
+              src="/team/ethan.webp"
               alt="Ethan"
               className="testimonial-avatar"
+              loading="lazy"
             />
             <p>
               "MedSensei's detailed, timely feedback on my secondary essays
