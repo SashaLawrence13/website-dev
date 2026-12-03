@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { FaCheck, FaArrowRight, FaUserFriends, FaPenFancy, FaChartLine } from "react-icons/fa";
 import { TESTIMONIALS } from "../data/team";
-import { SIGNUP_OPTIONS } from "../config";
+import { SIGNUP_OPTIONS, asset } from "../config";
 
 export default function Home() {
   return (
     <div className="home">
       <section className="hero">
-        <img src="/hero.webp" alt="" className="hero-bg" fetchPriority="high" decoding="async" />
+        <img src={asset("/hero.webp")} alt="" className="hero-bg" fetchPriority="high" decoding="async" />
         <div className="hero-shade" />
         <div className="container hero-inner">
           <span className="pill">501(c)(3) nonprofit · Everything is free</span>
@@ -100,7 +100,7 @@ export default function Home() {
             <figure className="quote" key={t.name}>
               <blockquote>“{t.quote}”</blockquote>
               <figcaption>
-                <img src={t.img} alt="" loading="lazy" decoding="async" />
+                <img src={asset(t.img)} alt="" loading="lazy" decoding="async" />
                 <div><strong>{t.name}</strong><span>{t.credit}</span></div>
               </figcaption>
             </figure>

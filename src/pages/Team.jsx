@@ -1,4 +1,5 @@
 import { FaLinkedin } from "react-icons/fa";
+import { asset } from "../config";
 import { TEAM } from "../data/team";
 
 const initials = (n) => n.split(" ").map(w => w[0]).join("").slice(0, 2);
@@ -7,7 +8,7 @@ function Card({ m }) {
   return (
     <article className="member">
       {m.img
-        ? <img src={m.img} alt={m.name} loading="lazy" decoding="async" />
+        ? <img src={asset(m.img)} alt={m.name} loading="lazy" decoding="async" />
         : <div className="member-initials" aria-hidden="true">{initials(m.name)}</div>}
       <div className="member-body">
         <h3>{m.name}</h3>

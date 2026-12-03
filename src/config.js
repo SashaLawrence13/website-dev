@@ -57,3 +57,7 @@ export const ORG = {
   ein: "39-3476365",
   email: "medsensei6@gmail.com",
 };
+
+// Files in /public, served under the Vite base ("/" on medsensei.co,
+// "/website-dev/" on a GitHub Pages preview of the repo).
+export const asset = (path) => import.meta.env.BASE_URL + path.replace(/^\//, "");
