@@ -2,15 +2,41 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MedSensei | Free Med School Application Advising</title>
+    <meta name="description" content="Free 1:1 mentorship for pre-med students: application guidance, essay editing, MCAT strategy and interview prep from current medical students. A 501(c)(3) nonprofit." />
+    <meta name="theme-color" content="#0b1f3f" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>MedSensei</title>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://medsensei.co/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MedSensei" />
+    <meta property="og:title" content="MedSensei | Free Med School Application Advising" />
+    <meta property="og:description" content="Free 1:1 mentorship for pre-med students: application guidance, essay editing, MCAT strategy and interview prep from current medical students." />
+    <meta property="og:url" content="https://medsensei.co/" />
+    <meta property="og:image" content="https://medsensei.co/og-logo.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MedSensei | Free Med School Application Advising" />
+    <meta name="twitter:description" content="Free 1:1 med school application advising and MCAT strategy from current medical students." />
+    <meta name="twitter:image" content="https://medsensei.co/og-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      // GitHub Pages single-page app: 404.html sends unknown paths here as ?p=/the/path
+      (function () {
+        var q = new URLSearchParams(window.location.search);
+        var p = q.get("p");
+        if (p) {
+          q.delete("p");
+          var rest = q.toString();
+          window.history.replaceState(null, "", p + (rest ? "?" + rest : "") + window.location.hash);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   </body>
 </html>

@@ -83,7 +83,7 @@ export default function Article() {
   };
 
   return (
-    <div className="article-page">
+    <div className="page container article-page">
       <Link to="/resources" className="back-link">&larr; Back to Resources</Link>
       <h1>{article.title}</h1>
       {article.content.map((section, idx) => (

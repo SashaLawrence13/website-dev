@@ -20,13 +20,16 @@ const articles = [
 
 export default function Resources() {
   return (
-    <div className="resources-page">
-      <header className="resources-header">
-        <h1>Resources</h1>
-        <p>Explore MedSensei articles and guides to optimize your medical school journey.</p>
+    <div className="page">
+      <header className="page-head">
+        <div className="container">
+          <span className="eyebrow">Resources</span>
+          <h1>Guides from the Senseis</h1>
+          <p>Short, practical reads on applications, essays and the MCAT.</p>
+        </div>
       </header>
 
-      <section className="resources-list">
+      <section className="container resources-list">
         {articles.map(article => (
           <Link
             to={`/resources/${article.slug}`}
@@ -35,6 +38,7 @@ export default function Resources() {
           >
             <h3>{article.title}</h3>
             <p>{article.summary}</p>
+            <span className="text-link">Read →</span>
           </Link>
         ))}
       </section>

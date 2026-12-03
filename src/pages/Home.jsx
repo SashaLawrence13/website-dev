@@ -1,184 +1,120 @@
 import { Link } from "react-router-dom";
-import ProcessFlow from "../components/ProcessFlow";
-import SignUp from "./SignUp";
+import { FaCheck, FaArrowRight, FaUserFriends, FaPenFancy, FaChartLine } from "react-icons/fa";
+import { TESTIMONIALS } from "../data/team";
+import { SIGNUP_OPTIONS } from "../config";
 
 export default function Home() {
   return (
     <div className="home">
-      {/* HERO */}
       <section className="hero">
-        <img src="/hero.webp" alt="" className="hero-image" fetchPriority="high" decoding="async" />
-        <div className="hero-overlay"></div>
-        <div className="hero-gradient"></div>
-        <div className="hero-content">
-          <h1><span className="brand">MedSensei</span></h1>
-          <br />
-          <h2>Equitable Application Advising</h2>
-          <p className="hero-subtitle">
-            Personalized guidance for aspiring physicians.
-            <br/>
-            Navigate medical school applications with expert, human support.
-            <br/>
-            {/* <span className="free-text">Everything is FREE</span> */}
+        <img src="/hero.webp" alt="" className="hero-bg" fetchPriority="high" decoding="async" />
+        <div className="hero-shade" />
+        <div className="container hero-inner">
+          <span className="pill">501(c)(3) nonprofit · Everything is free</span>
+          <h1>Get into medical school with a mentor who just did it.</h1>
+          <p className="lede">
+            Free 1:1 advising for the whole application: school list, essays, secondaries,
+            interviews and a personal MCAT plan. From medical students who were in your seat last year.
           </p>
-          {/* <Link to="/signup" className="cta-button">Sign Up</Link> */}
+          <div className="hero-actions">
+            <Link to="/signup" className="btn btn-accent btn-lg">Sign up free <FaArrowRight /></Link>
+            <Link to="/process" className="btn btn-ghost btn-lg">How it works</Link>
+          </div>
+          <ul className="hero-proof">
+            <li><FaUserFriends /> Matched with your own Sensei</li>
+            <li><FaPenFancy /> Essays, school list, interviews</li>
+            <li><FaChartLine /> MCAT strategy built around you</li>
+          </ul>
         </div>
       </section>
 
-      {/* MISSION */}
-      <div className="mission-container">
-        <section className="mission">
-          <h2>Leveling the Playing Field</h2>
-          <p>
-            The medical school application process is undoubtedly challenging.
-            Many pre-meds are pushed toward expensive consulting services that
-            can cost <strong>tens of thousands of dollars</strong>.
-          </p>
-          <p>
-            MedSensei was built to change that. We provide
-            personalized application support so that <strong>every single applicant </strong>
-            has a fair chance, regardless of socioeconomic status.
-          </p>
-          <p className="emphasis">
-            <span className="free-text">Everything is free.</span>
-          </p>
-        </section>
-      </div>
-
-      {/* SENSEI CYCLE */}
-      <div className="mission-container sensei-cycle-container">
-        <section className="mission">
-          <h2>The Sensei Cycle</h2>
-          <p>
-            MedSensei is built to grow through mentorship.
-          </p>
-          <p>
-            Each year, we help applicants get into medical school. Once they
-            succeed, they have the chance to come back as Senseis and guide
-            the next class of students through the same process.
-          </p>
-          <p className="emphasis">
-            Applicants get in. Students become Senseis. Senseis help the next generation.
-          </p>
-          <br/>
-        </section>
-      </div>
-
-      {/* SERVICES */}
-      {/* <section className="cards-container">
-        <div className="card">
-          <h3>Applicants</h3>
-          <ul>
-            <li>Personalized 1:1 guidance</li>
-            <li>School list development</li>
-            <li>Mock interviews & feedback</li>
-          </ul>
-        </div>
-
-        <div className="card">
-          <h3>MCAT Planning</h3>
-          <ul>
+      <section className="section">
+        <div className="container split">
+          <div>
+            <span className="eyebrow">Why we exist</span>
+            <h2>Leveling the playing field</h2>
             <p>
-              <li>Comprehensive study planning</li>
-              <li>AAMC-aligned resources</li>
-              <li>Personalized to <strong>you</strong></li>
+              The medical school application process is hard enough. Many pre-meds are pushed toward
+              consulting services that cost <strong>tens of thousands of dollars</strong>.
             </p>
-          </ul>
-        </div>
-
-        <div className="card">
-          <h3>Senseis</h3>
-          <ul>
-            <li>Mentor 2–5 applicants</li>
-            <li>Flexible time commitment</li>
-            <li>Optional MCAT advising</li>
-          </ul>
-        </div>
-      </section> */}
-
-      {/* PROCESS FLOW */}
-      <ProcessFlow />
-
-      <SignUp />
-
-      {/* TESTIMONIALS */}
-      <section className="testimonials">
-        <h2>Testimonials</h2>
-
-        <div className="testimonial-grid">
-          <div className="testimonial-card">
-            <img
-              src="/team/rithik.webp"
-              alt="Rithik"
-              className="testimonial-avatar"
-              loading="lazy"
-            />
             <p>
-              “MedSensei was instrumental in helping me plan my MCAT study strategy.
-              They created a personalized schedule that fit my needs. Thanks to
-              their support, I felt much more confident heading into the exam.”
+              MedSensei was built to change that. We give every applicant personalized support so that
+              <strong> every single applicant</strong> has a fair chance, regardless of socioeconomic status.
             </p>
-            <span className="author">
-              -  Rithik, <strong>525 MCAT scorer</strong>
-            </span>
+            <p className="fine">
+              MedSensei is the public-facing name of MEDSENSEI NONPROFIT INC., a registered 501(c)(3)
+              nonprofit providing free educational support to medical school applicants nationwide.
+            </p>
           </div>
-
-          <div className="testimonial-card">
-            <img
-              src="/team/sarah.webp"
-              alt="Sarah"
-              className="testimonial-avatar"
-              loading="lazy"
-            />
-            <p>
-              "MedSensei helped me prepare for my first traditional interview,
-              tailoring my responses to each school's mission. Their question
-              bank and continued encouragement helped me confidently ace my
-              interviews."
-            </p>
-            <span className="author">
-              -  Sarah, <strong>M1 at Sidney Kimmel Medical College</strong>
-            </span>
-          </div>
-          <div className="testimonial-card">
-            <img
-              src="/team/ethan.webp"
-              alt="Ethan"
-              className="testimonial-avatar"
-              loading="lazy"
-            />
-            <p>
-              "MedSensei's detailed, timely feedback on my secondary essays
-              played a big role in earning interviews at my top-choice medical
-              schools. MedSensei did more than provide another set of eyes on my
-              essays. I received critical feedback that helped convey the full
-              power of my stories to admissions committees."
-            </p>
-            <span className="author">
-              -  Ethan, <strong>successful med school applicant</strong>
-            </span>
+          <div className="stat-grid">
+            <div className="stat"><strong>$0</strong><span>Always. No tiers, no upsell.</span></div>
+            <div className="stat"><strong>1:1</strong><span>A dedicated Sensei, not a group chat.</span></div>
+            <div className="stat"><strong>1 to 3 days</strong><span>Turnaround on essay edits and emails.</span></div>
+            <div className="stat"><strong>MD, DO, MD-PhD</strong><span>Senseis across every path.</span></div>
           </div>
         </div>
       </section>
 
-      {/* DONATION */}
-      {/* <section className="donation">
-        <h2>Pay It Forward</h2>
-        <p>
-          If you found MedSensei helpful and would like to donate, you’re welcome
-          to do so. <strong>100% of donations</strong> are directed toward
-          humanitarian causes around the world.
-        </p>
+      <section className="section section-tint">
+        <div className="container">
+          <span className="eyebrow">The Sensei cycle</span>
+          <h2>Built to grow through mentorship</h2>
+          <p className="section-lede">
+            Each year we help applicants get in. Once they do, they can come back as Senseis and guide
+            the next class through the same process.
+          </p>
+          <ol className="cycle">
+            <li><span>1</span><h3>Applicants get in</h3><p>With a Sensei beside them for the whole cycle.</p></li>
+            <li><span>2</span><h3>Students become Senseis</h3><p>They know exactly what worked, because it just did.</p></li>
+            <li><span>3</span><h3>Senseis help the next generation</h3><p>And the circle gets bigger every year.</p></li>
+          </ol>
+        </div>
+      </section>
 
-        <a
-          href="https://givebutter.com/R3LjRq"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="donate-button"
-        >
-          Donate Now
-        </a>
-      </section> */}
+      <section className="section" id="help">
+        <div className="container">
+          <span className="eyebrow">What you get</span>
+          <h2>Pick the help you need</h2>
+          <div className="offer-grid">
+            {SIGNUP_OPTIONS.map(o => (
+              <article className="offer" key={o.key}>
+                <h3>{o.title}</h3>
+                <p>{o.tagline}</p>
+                <ul className="checks">
+                  {o.points.map(p => <li key={p}><FaCheck />{p}</li>)}
+                </ul>
+                <Link to={`/signup?track=${o.key}`} className="btn btn-primary">{o.button}</Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tint">
+        <div className="container">
+          <span className="eyebrow">Testimonials</span>
+          <h2>From people who went through it</h2>
+        </div>
+        <div className="container quotes">
+          {TESTIMONIALS.map(t => (
+            <figure className="quote" key={t.name}>
+              <blockquote>“{t.quote}”</blockquote>
+              <figcaption>
+                <img src={t.img} alt="" loading="lazy" decoding="async" />
+                <div><strong>{t.name}</strong><span>{t.credit}</span></div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="cta-band">
+        <div className="container">
+          <h2>Ready when you are.</h2>
+          <p>Five minutes to sign up. A Sensei reaches out from there.</p>
+          <Link to="/signup" className="btn btn-accent btn-lg">Sign up free <FaArrowRight /></Link>
+        </div>
+      </section>
     </div>
   );
 }
