@@ -1,3 +1,19 @@
-<html>
-    <body>404</body>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MedSensei</title>
+    <script>
+      // Single-page app on GitHub Pages: hand the requested path to index.html.
+      // Works at the domain root (medsensei.co) and under a project path (/website-dev/).
+      (function () {
+        var segs = window.location.pathname.split("/").filter(Boolean);
+        var base = "/";
+        if (segs[0] === "website-dev") { base = "/website-dev/"; segs.shift(); }
+        var path = "/" + segs.join("/");
+        window.location.replace(base + "?p=" + encodeURIComponent(path).replace(/%2F/g, "/") + window.location.hash);
+      })();
+    </script>
+  </head>
+  <body></body>
 </html>
