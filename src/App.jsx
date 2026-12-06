@@ -1,14 +1,16 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import Process from "./pages/Process";
 import SignUp from "./pages/SignUp";
-import Team from "./pages/Team";
-import Resources from "./pages/Resources";
-import Article from "./pages/Article";
-import FAQ from "./pages/FAQ";
+
+// The home page and sign-up load with the app; the other pages load when first visited.
+const Process = lazy(() => import("./pages/Process"));
+const Team = lazy(() => import("./pages/Team"));
+const Resources = lazy(() => import("./pages/Resources"));
+const Article = lazy(() => import("./pages/Article"));
+const FAQ = lazy(() => import("./pages/FAQ"));
 
 const TITLES = {
   "/process": "How It Works",
@@ -39,6 +41,7 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
       <main id="main" tabIndex={-1}>
+        <Suspense fallback={<div className="page-loading" aria-hidden="true" />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/process" element={<Process />} />
@@ -49,6 +52,7 @@ export default function App() {
           <Route path="/faq" element={<FAQ />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
     </BrowserRouter>
