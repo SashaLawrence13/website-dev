@@ -25,7 +25,7 @@ export default function Navbar() {
   return (
     <nav className="navbar" aria-label="Main">
       <Link to="/" className="logo-link" aria-label="MedSensei home">
-        <h1>MedSensei</h1>
+        <span className="logo">MedSensei</span>
       </Link>
 
       <button

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 
 const articleContent = {
@@ -70,7 +71,19 @@ export default function Article() {
   const { slug } = useParams();
   const article = articleContent[slug];
 
-  if (!article) return <p>Article not found.</p>;
+  useEffect(() => {
+    document.title = article ? `${article.title} | MedSensei` : "Resources | MedSensei";
+  }, [article]);
+
+  if (!article) {
+    return (
+      <div className="article-page">
+        <Link to="/resources" className="back-link">&larr; Back to Resources</Link>
+        <h1>Article not found</h1>
+        <p>That article does not exist or has moved. The Resources page lists everything we have published.</p>
+      </div>
+    );
+  }
 
   // Helper to render bullet points
   const renderParagraphs = (text) => {
