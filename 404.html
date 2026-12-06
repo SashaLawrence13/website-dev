@@ -1,23 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>MedSensei</title>
-    <script>
-      // Single-page app on GitHub Pages: hand the requested path to index.html.
-      // Works at the domain root (medsensei.co) and under a project path (/website-dev/).
-      (function () {
-        var segs = window.location.pathname.split("/").filter(Boolean);
-        var base = "/";
-        if (segs[0] === "website-dev") { base = "/website-dev/"; segs.shift(); }
-        var path = "/" + segs.join("/");
-        var qs = window.location.search.replace(/^\?/, "");
-        window.location.replace(
-          base + "?p=" + encodeURIComponent(path).replace(/%2F/g, "/") +
-          (qs ? "&" + qs : "") + window.location.hash
-        );
-      })();
-    </script>
-  </head>
-  <body></body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>MedSensei</title><script>
+(function(){var segs=location.pathname.split("/").filter(Boolean);if(segs[0]==="website-dev")segs.shift();
+var app=segs[0];if(app!=="polish"&&app!=="redesign"){location.replace("/website-dev/");return;}
+segs.shift();var path="/"+segs.join("/");var qs=location.search.replace(/^\?/,"");
+location.replace("/website-dev/"+app+"/?p="+encodeURIComponent(path).replace(/%2F/g,"/")+(qs?"&"+qs:"")+location.hash);})();
+</script></head><body></body></html>
