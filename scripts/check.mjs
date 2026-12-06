@@ -10,8 +10,8 @@ const read = (p) => readFileSync(p, "utf8");
 // 1. Every public asset referenced in source exists.
 const srcFiles = [];
 (function walk(dir) { for (const f of readdirSync(dir)) { const p = join(dir, f); statSync(p).isDirectory() ? walk(p) : srcFiles.push(p); } })("src");
-const src = srcFiles.map(read).join("\n") + read("index.html");
-for (const m of src.matchAll(/["'`](\/(?:team\/|)[\w.-]+\.(?:webp|png|svg|jpg|jpeg))["'`]/g)) {
+const src = srcFiles.map(read).join("\n") + read("index.html") + read("src/index.css");
+for (const m of src.matchAll(/["'`](\/(?:team\/|fonts\/|)[\w.-]+\.(?:webp|png|svg|jpg|jpeg|woff2))["'`]/g)) {
   ok(existsSync(join("public", m[1])), `missing public file referenced in source: ${m[1]}`);
 }
 for (const m of read("index.html").matchAll(/https:\/\/medsensei\.co\/([\w.-]+\.(?:png|svg|jpg|webp))/g)) {
