@@ -31,7 +31,7 @@ export const TEAM = [
     linkedin: "https://www.linkedin.com/in/siddharth-krishnakumar-a113071b3", lead: false },
   { name: "Dhruv Pillai", role: "Sensei", img: "/team/dhruv.webp",
     blurb: "M2 at UVA SOM | Georgetown University Graduate", linkedin: null, lead: false },
-  { name: "Sasha Lawrence", role: "Technical Sensei", img: null,
+  { name: "Sasha Lawrence", role: "Technical Sensei", img: "/team/sasha.webp",
     blurb: "M2 at UVA SOM | Builds the tools behind MedSensei: the website, sign-up, matching and scheduling",
     linkedin: null, lead: false },
 ];
