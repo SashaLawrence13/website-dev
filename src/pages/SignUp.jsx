@@ -1,81 +1,69 @@
-import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { SIGNUP_OPTIONS } from "../config";
 
-export default function SignUp() {
+// Used twice: as a section on the home page (embedded = false) and as the
+// /signup page, where the chosen form opens right on the page.
+export default function SignUp({ embedded = true }) {
+  const [params, setParams] = useSearchParams();
+  const track = embedded ? params.get("track") : null;
+  const chosen = SIGNUP_OPTIONS.find((o) => o.key === track) || null;
+  const formRef = useRef(null);
+
+  // Scroll to the form after the page has settled (App's ScrollToTop runs first).
+  useEffect(() => {
+    if (!chosen) return;
+    const t = setTimeout(() => {
+      formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+    return () => clearTimeout(t);
+  }, [chosen]);
+
+  const embedUrl = chosen ? chosen.url + (chosen.url.includes("?") ? "&" : "?") + "embedded=true" : null;
+
   return (
-    <section className="signup-page">
-      {/* Page Header */}
+    <section className="signup-page" id="signup">
       <div className="signup-header">
-        <h1>Get Started with MedSensei</h1>
-        <p>
-          Choose the option that best fits where you are in your medical journey.
-        </p>
-        <p>
-          <span className="free-text">Everything is free.</span>
-        </p>
+        {embedded ? <h1>Get Started with MedSensei</h1> : <h2>Get Started with MedSensei</h2>}
+        <p>Choose the option that best fits where you are in your medical journey.</p>
+        <p><span className="free-text">Everything is free.</span></p>
       </div>
 
-      {/* Cards */}
       <div className="cards-container">
-        <div className="card signup-card">
-          <h2>📋 Application Guidance</h2>
-          <p>Personalized support through every step of the application cycle</p>
-          <ul className="checklist">
-            <li>✓ Matched with a dedicated Sensei</li>
-            <li>✓ Ongoing 1:1 mentorship</li>
-            <li>✓ Build a strategic, mission-fit school list</li>
-            <li>✓ Personal statement brainstorming & revision</li>
-            <li>✓ Activities section strategy and editing</li>
-            <li>✓ Secondary application guidance</li>
-            <li>✓ Interview preparation and mock interviews</li>
-          </ul>
-          <Link
-            to="https://forms.gle/4Kh8jRms8Prmedf26"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="signup-button"
-          >
-            Sign Up as an Applicant
-          </Link>
-        </div>
-
-        <div className="card signup-card">
-          <h2>📋 MCAT Support</h2>
-          <p>Strategy-first MCAT prep built around you</p>
-          <ul className="checklist">
-            <li>✓ 1:1 MCAT strategy consultation</li>
-            <li>✓ Fully customized study schedule</li>
-            <li>✓ Guidance on what resources to use—and when</li>
-            <li>✓ Plans adapted to your timeline and financial situation</li>
-          </ul>
-          <Link
-            to="https://forms.gle/qXPy6EYiYMngzjxk7"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="signup-button"
-          >
-            Get MCAT Help
-          </Link>
-        </div>
-
-        <div className="card signup-card">
-          <h2>📋 Apply to Be a Sensei</h2>
-          <p>Mentor future physicians. Make a real impact.</p>
-          <ul className="checklist">
-            <li>✓ Give back to pre-medical students</li>
-            <li>✓ Develop high-impact mentoring skills</li>
-            <li>✓ Build real advising and leadership experience</li>
-            <li>✓ Celebrate your students' success</li>
-          </ul>
-          <Link
-            to="https://forms.gle/MFHdsqCoCMdk2nrm7"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="signup-button"
-          >
-            Become a Sensei
-          </Link>
-        </div>
+        {SIGNUP_OPTIONS.map((o) => (
+          <div key={o.key} className={`card signup-card ${chosen?.key === o.key ? "is-chosen" : ""}`}>
+            <h2>📋 {o.title}</h2>
+            <p>{o.tagline}</p>
+            <ul className="checklist">
+              {o.points.map((pt) => <li key={pt}>✓ {pt}</li>)}
+            </ul>
+            {embedded ? (
+              <button type="button" className="signup-button" onClick={() => setParams({ track: o.key })}>
+                {o.button}
+              </button>
+            ) : (
+              <Link to={`/signup?track=${o.key}`} className="signup-button">{o.button}</Link>
+            )}
+          </div>
+        ))}
       </div>
+
+      {chosen && (
+        <div className="signup-form" ref={formRef}>
+          <div className="signup-form-head">
+            <h2>{chosen.title}</h2>
+            <a href={chosen.url} target="_blank" rel="noopener noreferrer">Open the form in a new tab ↗</a>
+          </div>
+          <iframe
+            key={chosen.key}
+            src={embedUrl}
+            title={`${chosen.title} sign-up form`}
+            loading="lazy"
+          >
+            Loading…
+          </iframe>
+        </div>
+      )}
     </section>
   );
 }
