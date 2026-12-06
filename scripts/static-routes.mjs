@@ -25,6 +25,30 @@ const ROUTES = [
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const template = readFileSync(join(outDir, "index.html"), "utf8");
 
+// Structured data for search engines: FAQ rich results and Article markup.
+// The FAQ questions are read from the page source so they never drift.
+const faqSrc = readFileSync("src/pages/FAQ.jsx", "utf8");
+const faqs = [...faqSrc.matchAll(/question:\s*"([^"]+)",\s*answer:\s*"([^"]+)"/g)].map((m) => ({ q: m[1], a: m[2] }));
+if (faqs.length === 0) throw new Error("static-routes: found no FAQ entries in src/pages/FAQ.jsx");
+const ORG = { "@type": "Organization", name: "MedSensei", url: site + "/", logo: site + "/og-logo.png" };
+function jsonLd(r, url) {
+  if (r.path === "/faq") {
+    return { "@context": "https://schema.org", "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+  }
+  if (r.path.startsWith("/resources/")) {
+    return [
+      { "@context": "https://schema.org", "@type": "Article", headline: r.title.replace(/ \| MedSensei$/, ""),
+        description: r.desc, url, image: site + "/og-card.png", author: ORG, publisher: ORG, mainEntityOfPage: url },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Resources", item: site + "/resources" },
+        { "@type": "ListItem", position: 2, name: r.title.replace(/ \| MedSensei$/, ""), item: url } ] },
+    ];
+  }
+  return null;
+}
+const ldScript = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+
 for (const r of ROUTES) {
   const url = site + (r.path === "/" ? "/" : r.path);
   let html = template
@@ -34,6 +58,9 @@ for (const r of ROUTES) {
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(r.desc)}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+  const ld = jsonLd(r, url);
+  if (ld) html = html.replace("</head>", `    ${ldScript(ld)}\n  </head>`);
+  if (r.path.startsWith("/resources/")) html = html.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />');
   if (r.path === "/") {
     writeFileSync(join(outDir, "index.html"), html);
   } else {
