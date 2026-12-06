@@ -70,6 +70,23 @@ img {
   border-radius: 0.25rem;
 }
 
+/* Keyboard users can jump past the navigation. Hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--color-primary-blue);
+  color: white;
+  font-weight: 700;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -919,7 +936,7 @@ footer {
 
 .footer-links a {
   color: var(--color-text-secondary);
-  padding: 0.25rem 0;
+  padding: 0.6rem 0.25rem;
 }
 
 .footer-links a:hover {
@@ -1169,7 +1186,7 @@ footer {
   background: linear-gradient(to bottom, var(--color-border-light) 0%, var(--color-border-light) 90%, var(--color-bg-page) 100%);
 }
 
-.process-flow h2 {
+.process-flow h1 {
   text-align: center;
   font-size: 2.6rem;
   margin-bottom: 1rem;
