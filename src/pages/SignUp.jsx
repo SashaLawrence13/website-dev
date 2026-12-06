@@ -35,7 +35,7 @@ export default function SignUp({ embedded = true }) {
               {o.points.map((pt) => <li key={pt}>✓ {pt}</li>)}
             </ul>
             {embedded ? (
-              <button type="button" className="signup-button" onClick={() => setParams({ track: o.key })}>
+              <button type="button" className="signup-button" onClick={() => setParams({ track: o.key }, { replace: true })}>
                 {o.button}
               </button>
             ) : (

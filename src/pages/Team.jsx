@@ -9,7 +9,7 @@ function MemberCard({ member }) {
       {member.img ? (
         <img src={asset(member.img)} alt={member.name} className="team-photo" loading="lazy" decoding="async" width="180" height="180" />
       ) : (
-        <div className="team-photo team-photo-initials" aria-label={member.name}>{initials(member.name)}</div>
+        <div className="team-photo team-photo-initials" role="img" aria-label={member.name}>{initials(member.name)}</div>
       )}
       <div className="team-info">
         <h3 className="team-name">{member.name}</h3>

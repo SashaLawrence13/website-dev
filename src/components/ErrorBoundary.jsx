@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { ORG } from "../config";
 
 // If anything throws while rendering, show a short message instead of a blank page.
 export default class ErrorBoundary extends Component {
@@ -20,8 +21,8 @@ export default class ErrorBoundary extends Component {
     return (
       <div className="error-fallback">
         <h1>Something went wrong</h1>
-        <p>Please reload the page. If it keeps happening, email us at medsensei6@gmail.com.</p>
-        <a className="signup-button" href="/">Back to the home page</a>
+        <p>Please reload the page. If it keeps happening, email us at {ORG.email}.</p>
+        <a className="signup-button" href={import.meta.env.BASE_URL}>Back to the home page</a>
       </div>
     );
   }

@@ -53,6 +53,7 @@ export default function Home() {
       {/* SENSEI CYCLE */}
       <div className="mission-container sensei-cycle-container">
         <section className="mission">
+          <a className="sensei-cycle-link" href={asset("/sensei-cycle.webp")} target="_blank" rel="noopener noreferrer">
           <img
             src={asset("/sensei-cycle.webp")}
             alt="The Sensei Cycle: applicants get in, students become Senseis, Senseis help the next generation"
@@ -62,6 +63,8 @@ export default function Home() {
             width="1600"
             height="900"
           />
+            <span>Tap to open the full-size diagram</span>
+          </a>
           <p>MedSensei is built to grow through mentorship.</p>
           <p>
             Each year, we help applicants get into medical school. Once they
