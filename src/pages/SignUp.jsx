@@ -13,10 +13,7 @@ export default function SignUp({ embedded = true }) {
   // Scroll to the form after the page has settled (App's ScrollToTop runs first).
   useEffect(() => {
     if (!chosen) return;
-    const t = setTimeout(() => {
-      formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 120);
-    return () => clearTimeout(t);
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [chosen]);
 
   const embedUrl = chosen ? chosen.url + (chosen.url.includes("?") ? "&" : "?") + "embedded=true" : null;

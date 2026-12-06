@@ -365,13 +365,7 @@ img {
   z-index: 3;
   padding: clamp(2.5rem, 7vh, 4rem) 1.5rem clamp(5rem, 14vh, 9rem);
   max-width: 50rem;
-  animation: hero-rise 0.7s ease-out both;
   text-shadow: 0 0.125rem 1rem rgba(15, 23, 42, 0.45);
-}
-
-@keyframes hero-rise {
-  from { opacity: 0; transform: translateY(0.75rem); }
-  to { opacity: 1; transform: none; }
 }
 
 .hero h1 {
