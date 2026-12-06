@@ -84,3 +84,33 @@ This site is deployed to GitHub Pages:
 npm run build
 npm run deploy
 ```
+
+`npm run deploy` builds first, writes one HTML page per route plus `sitemap.xml` (`scripts/static-routes.mjs`), and runs `npm run check`. If the check fails the deploy stops.
+
+## Checks
+
+```bash
+npm run build
+npm run check
+```
+
+`scripts/check.mjs` confirms that every image referenced in the code exists in `public/`, every internal link has a route, every team and testimonial photo exists, every sign-up link is a Google Form, `robots.txt` does not block the site, and the built output has a page per route.
+
+## Updating content
+
+Everything editable lives in a few files. No React knowledge is needed for most changes.
+
+| What | Where | Notes |
+|------|-------|-------|
+| Team members and roles | `src/data/team.js` (`TEAM`) | Add a photo to `public/team/` as a `.webp` (square, 480px is plenty) and set `img: "/team/name.webp"`. `lead: true` puts a person in the lead row. |
+| Testimonials | `src/data/team.js` (`TESTIMONIALS`) | Name, line under the name, quote, optional photo. |
+| FAQ | `src/pages/FAQ.jsx` | One `{ question, answer }` per entry. |
+| Articles | `src/pages/Resources.jsx` (the list) and `src/pages/Article.jsx` (the content, keyed by slug) | Add to both. Lines starting with `- ` become bullets. Then add the slug and title to `ROUTES` in `scripts/static-routes.mjs` so it gets its own page and sitemap entry. |
+| Sign-up forms | `src/config.js` (`SIGNUP_OPTIONS`) | Google Form `viewform` links. The page embeds them and offers an open-in-new-tab link. |
+| Contact email and legal name | `src/config.js` (`ORG`) | Used in the footer and the error page. |
+| Page titles and descriptions | `scripts/static-routes.mjs` and `TITLES` in `src/App.jsx` | Keep the two in step. |
+| Social share image | `public/og-card.png` (1200x630) | Referenced from `index.html`. |
+| Colors | `src/index.css` variables | See Color Scheme above. |
+
+To make an image small: `sips -Z 480 photo.jpg --out photo.jpg` then `cwebp -q 85 photo.jpg -o public/team/name.webp`.
+

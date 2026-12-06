@@ -1547,3 +1547,14 @@ footer {
     border-top: 0.7rem solid var(--color-primary-blue);
   }
 }
+
+.error-fallback {
+  max-width: 36rem;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.error-fallback h1 {
+  margin-bottom: 0.5rem;
+}

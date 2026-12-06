@@ -7,8 +7,9 @@
     "dev": "vite",
     "build": "vite build && node scripts/static-routes.mjs",
     "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist -u 'MedSensei <medsensei6@gmail.com>'"
+    "predeploy": "npm run build && npm run check",
+    "deploy": "gh-pages -d dist -u 'MedSensei <medsensei6@gmail.com>'",
+    "check": "node scripts/check.mjs"
   },
   "dependencies": {
     "bootstrap": "^5.3.8",
