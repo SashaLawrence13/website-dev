@@ -1,0 +1,43 @@
+# Builds the site and publishes it to the gh-pages branch whenever main changes.
+# GitHub Pages for this repo is already set to serve the gh-pages branch, so no
+# settings change is needed. Running `npm run deploy` by hand still works too.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: npm run check
+
+      - name: Publish dist to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          cname: medsensei.co
+          user_name: MedSensei
+          user_email: medsensei6@gmail.com
+          commit_message: "Deploy ${{ github.sha }}"
