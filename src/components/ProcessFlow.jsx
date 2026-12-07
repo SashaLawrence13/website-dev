@@ -12,8 +12,9 @@ const mcatSteps = [
   },
   {
     title: "1:1 Strategy Call",
-    content: "A Sensei will help you build a schedule suited for you.",
-    resourceLink: "#",
+    content: "A Sensei will help you build a schedule suited to your specific needs.",
+    resourceLink: "/resources/3-month-mcat-plan",
+    resourceText: "See example schedule →",
     icon: FaPhone,
     color: "#2563eb" // primary blue
   },
@@ -166,6 +167,15 @@ function FlowBubble({ step, isExpanded, onToggle, position }) {
                   Sign up →
                 </Link>
               )}
+              {step.resourceLink && (
+                <Link
+                  to={step.resourceLink}
+                  className="bubble-link"
+                  onClick={handleLinkClick}
+                >
+                  {step.resourceText || "Learn more →"}
+                </Link>
+              )}
             </div>
           )}
         </div>
@@ -288,6 +298,15 @@ function VerticalFlowStep({ step, isExpanded, onToggle, showArrow }) {
                 onClick={(e) => e.stopPropagation()}
               >
                 Sign up →
+              </Link>
+            )}
+            {step.resourceLink && (
+              <Link
+                to={step.resourceLink}
+                className="bubble-link"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {step.resourceText || "Learn more →"}
               </Link>
             )}
           </div>
