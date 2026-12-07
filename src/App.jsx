@@ -2,6 +2,7 @@ import { HashRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import Process from "./pages/Process";
 import SignUp from "./pages/SignUp";
 import Team from "./pages/Team";
 import Resources from "./pages/Resources";
@@ -15,6 +16,7 @@ export default function App() {
       <div style={{ minHeight: "80vh" }}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/process" element={<Process />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/team" element={<Team />} />
           <Route path="/resources" element={<Resources />} />

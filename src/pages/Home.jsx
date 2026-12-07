@@ -1,6 +1,32 @@
 import { Link } from "react-router-dom";
-import ProcessFlow from "../components/ProcessFlow";
 import SignUp from "./SignUp";
+
+const testimonials = [
+  {
+    name: "Rithik",
+    img: "/team/rithik.png",
+    quote: "MedSensei was instrumental in helping me plan my MCAT study strategy. They created a personalized schedule that fit my needs. Thanks to their support, I felt much more confident heading into the exam.",
+    credit: "525 MCAT scorer"
+  },
+  {
+    name: "Sarah",
+    img: "/team/sarah.png",
+    quote: "MedSensei helped me prepare for my first traditional interview, tailoring my responses to each school's mission. Their question bank and continued encouragement helped me confidently ace my interviews.",
+    credit: "Medical Student at Sidney Kimmel Medical College"
+  },
+  {
+    name: "Ethan",
+    img: "/team/ethan.png",
+    quote: "MedSensei's detailed, timely feedback on my secondary essays played a big role in earning interviews at my top-choice medical schools. MedSensei did more than provide another set of eyes on my essays. I received critical feedback that helped convey the full power of my stories to admissions committees.",
+    credit: "Successful Med School Applicant"
+  },
+  {
+    name: "Tulsi",
+    img: "/team/tulsi.jpg",
+    quote: "MedSensei provided quick, targeted feedback that helped me focus on the key points in my secondary essays while still preserving my own voice. Their support gave me greater confidence throughout my application cycle, and I'm so grateful for their guidance.",
+    credit: "Medical School Applicant"
+  }
+];
 
 export default function Home() {
   return (
@@ -42,13 +68,22 @@ export default function Home() {
           <p className="emphasis">
             <span className="free-text">Everything is free.</span>
           </p>
+          <p className="nonprofit-note">
+            MedSensei is the public-facing name of MEDSENSEI NONPROFIT INC., a
+            registered 501(c)(3) nonprofit organization providing free
+            educational support to medical school applicants nationwide.
+          </p>
         </section>
       </div>
 
       {/* SENSEI CYCLE */}
       <div className="mission-container sensei-cycle-container">
         <section className="mission">
-          <h2>The Sensei Cycle</h2>
+          <img
+            src="/sensei-cycle.svg"
+            alt="The Sensei Cycle — students become future Senseis"
+            className="sensei-cycle-graphic"
+          />
           <p>
             MedSensei is built to grow through mentorship.
           </p>
@@ -96,64 +131,34 @@ export default function Home() {
         </div>
       </section> */}
 
-      {/* PROCESS FLOW */}
-      <ProcessFlow />
-
       <SignUp />
 
-      {/* TESTIMONIALS */}
+      {/* TESTIMONIALS — auto-scrolling marquee; list rendered twice for a seamless loop */}
       <section className="testimonials">
         <h2>Testimonials</h2>
 
-        <div className="testimonial-grid">
-          <div className="testimonial-card">
-            <img
-              src="/team/rithik.png"
-              alt="Rithik"
-              className="testimonial-avatar"
-            />
-            <p>
-              “MedSensei was instrumental in helping me plan my MCAT study strategy.
-              They created a personalized schedule that fit my needs. Thanks to
-              their support, I felt much more confident heading into the exam.”
-            </p>
-            <span className="author">
-              -  Rithik, <strong>525 MCAT scorer</strong>
-            </span>
-          </div>
-
-          <div className="testimonial-card">
-            <img
-              src="/team/sarah.png"
-              alt="Sarah"
-              className="testimonial-avatar"
-            />
-            <p>
-              "MedSensei helped me prepare for my first traditional interview,
-              tailoring my responses to each school's mission. Their question
-              bank and continued encouragement helped me confidently ace my
-              interviews."
-            </p>
-            <span className="author">
-              -  Sarah, <strong>M1 at Sidney Kimmel Medical College</strong>
-            </span>
-          </div>
-          <div className="testimonial-card">
-            <img
-              src="/team/ethan.png"
-              alt="Ethan"
-              className="testimonial-avatar"
-            />
-            <p>
-              "MedSensei's detailed, timely feedback on my secondary essays
-              played a big role in earning interviews at my top-choice medical
-              schools. MedSensei did more than provide another set of eyes on my
-              essays. I received critical feedback that helped convey the full
-              power of my stories to admissions committees."
-            </p>
-            <span className="author">
-              -  Ethan, <strong>successful med school applicant</strong>
-            </span>
+        <div className="testimonial-marquee">
+          <div className="testimonial-track">
+            {[...testimonials, ...testimonials].map((t, i) => {
+              const isDuplicate = i >= testimonials.length;
+              return (
+                <div
+                  className="testimonial-card"
+                  key={i}
+                  aria-hidden={isDuplicate ? "true" : undefined}
+                >
+                  <img
+                    src={t.img}
+                    alt={isDuplicate ? "" : t.name}
+                    className="testimonial-avatar"
+                  />
+                  <p>“{t.quote}”</p>
+                  <span className="author">
+                    -  {t.name}, <strong>{t.credit}</strong>
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

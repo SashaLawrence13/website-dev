@@ -347,8 +347,27 @@ a {
   margin-top: 1.5rem;
 }
 
+.mission .nonprofit-note {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  max-width: 45rem;
+  margin: 1.5rem auto 0;
+}
+
 .sensei-cycle-container .mission {
   max-width: 70rem;
+}
+
+.sensei-cycle-graphic {
+  display: block;
+  width: 100%;
+  max-width: 50rem;
+  height: auto;
+  margin: 0 auto 1.5rem;
+}
+
+.process-page {
+  padding-top: 1.5rem;
 }
 
 .mission + .cards-container {
@@ -430,12 +449,59 @@ a {
   margin-bottom: 3rem;
 }
 
-.testimonial-grid {
+/* Auto-scrolling horizontal marquee: the track holds the testimonial list
+   twice, and one full loop translates by exactly one list-width (50% of the
+   track plus half the flex gap), so the hand-off is seamless. */
+.testimonial-marquee {
+  --marquee-gap: 2rem;
   max-width: 95rem;
   margin: 0 auto;
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
+  overflow: hidden;
+  padding: 0.5rem 0 1.5rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.testimonial-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--marquee-gap);
+  width: max-content;
+  animation: testimonial-scroll 45s linear infinite;
+  will-change: transform;
+}
+
+.testimonial-marquee:hover .testimonial-track {
+  animation-play-state: paused;
+}
+
+.testimonial-track .testimonial-card {
+  flex: 0 0 auto;
+  width: min(24rem, 78vw);
+}
+
+@keyframes testimonial-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - var(--marquee-gap) / 2));
+  }
+}
+
+/* Reduced motion: no animation — show one copy, let the user scroll manually */
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-track {
+    animation: none;
+  }
+  .testimonial-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .testimonial-track .testimonial-card[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 .testimonial-card {
@@ -618,6 +684,26 @@ a {
   margin: 0;
 }
 
+.team-section-title {
+  text-align: center;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--color-text-heading);
+  max-width: 90rem;
+  margin: 2rem auto 0;
+  padding: 0 2rem;
+}
+
+.team-name a {
+  color: var(--color-primary-blue);
+  transition: color 0.2s;
+}
+
+.team-name a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
 /* =====================
    FAQ
 ===================== */
@@ -694,6 +780,21 @@ footer {
   padding: 2rem;
   font-size: 0.9rem;
   color: var(--color-text-secondary);
+}
+
+.footer-disclosure,
+.footer-copyright {
+  margin: 0 auto;
+  max-width: 50rem;
+}
+
+.footer-disclosure {
+  margin-bottom: 0.5rem;
+}
+
+.footer-copyright {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
 }
 
 /* =====================
