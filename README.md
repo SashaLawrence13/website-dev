@@ -67,7 +67,7 @@ The website uses a consolidated CSS structure with:
 - **React** with React Router for navigation
 - **Vite** for build tooling
 - **Pure CSS** with organized sections
-- **Google Fonts**: Inter (body) and Plus Jakarta Sans (headings)
+- **Self-hosted fonts**: Inter (body) and Plus Jakarta Sans (headings) served from `public/fonts/`, no outside requests
 
 ## Development
 
@@ -78,14 +78,17 @@ npm run dev
 
 ## Deployment
 
-This site is deployed to GitHub Pages:
+The site is served by GitHub Pages from the `gh-pages` branch at medsensei.co.
+
+Pushing to `main` deploys on its own: `.github/workflows/deploy.yml` installs, builds, runs the checks, and publishes `dist` to `gh-pages` with the CNAME kept. The Actions tab shows each run. It can also be started by hand from the Actions tab (Run workflow).
+
+To deploy from your own computer instead:
 
 ```bash
-npm run build
 npm run deploy
 ```
 
-`npm run deploy` builds first, writes one HTML page per route plus `sitemap.xml` (`scripts/static-routes.mjs`), and runs `npm run check`. If the check fails the deploy stops.
+`npm run deploy` builds first, writes one HTML page per route plus `sitemap.xml` and structured data (`scripts/static-routes.mjs`), and runs `npm run check`. If the check fails the deploy stops.
 
 ## Checks
 
