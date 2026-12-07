@@ -8,7 +8,7 @@ const articles = [
   },
   {
     title: "Three Common Mistakes Applicants Make on Medical School Essays",
-    summary: "Avoid grammar errors, showing instead of telling, and overcomplicating your language to make your essays stand out.",
+    summary: "Avoid grammar slips, telling instead of showing, and overcomplicated language so your essays stand out.",
     slug: "common-essay-mistakes"
   },
   {
