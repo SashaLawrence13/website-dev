@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import SignUp from "./SignUp";
 import { TESTIMONIALS } from "../data/team";
-import { asset } from "../config";
+import { SIGNUP_OPTIONS, asset } from "../config";
 
 export default function Home() {
   return (
@@ -12,17 +12,38 @@ export default function Home() {
         <div className="hero-overlay"></div>
         <div className="hero-gradient"></div>
         <div className="hero-content">
-          <h1><span className="brand">MedSensei</span></h1>
-          <h2>Equitable Application Advising</h2>
+          <span className="hero-pill">501(c)(3) nonprofit · Always free</span>
+          <h1>Get into medical school with a mentor who just did it.</h1>
           <p className="hero-subtitle">
-            Personalized guidance for aspiring physicians.
-            <br />
-            Navigate medical school applications with expert, human support.
+            Free 1:1 advising for the whole application: school list, essays, secondaries,
+            interviews and a personal MCAT plan. From medical students who were in your seat last year.
           </p>
           <div className="hero-actions">
-            <Link to="/signup" className="cta-button">Sign Up, it's free</Link>
+            <Link to="/signup" className="cta-button">Sign up free</Link>
             <Link to="/process" className="ghost-button">See how it works</Link>
           </div>
+          <ul className="hero-proof">
+            <li>Matched with your own Sensei</li>
+            <li>Essays, school list, interviews</li>
+            <li>MCAT strategy built around you</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* WHAT YOU GET */}
+      <section className="offer-strip" aria-labelledby="offer-heading">
+        <h2 id="offer-heading">Pick the help you need</h2>
+        <div className="offer-grid">
+          {SIGNUP_OPTIONS.map((o) => (
+            <article className="offer-card" key={o.key}>
+              <h3>{o.title}</h3>
+              <p>{o.tagline}</p>
+              <ul>
+                {o.points.slice(0, 3).map((pt) => <li key={pt}>{pt}</li>)}
+              </ul>
+              <Link to={`/signup?track=${o.key}`} className="offer-link">{o.button} →</Link>
+            </article>
+          ))}
         </div>
       </section>
 

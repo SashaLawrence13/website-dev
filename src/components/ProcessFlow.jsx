@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaHandshake, FaPhone, FaChartLine, FaPencilAlt, FaEye, FaFileAlt, FaComments, FaGraduationCap, FaRocket } from "react-icons/fa";
 
-const mcatSteps = [
+export const mcatSteps = [
   {
     title: "Sign Up",
     content: "Meet with one of our Senseis to discuss your unique needs and circumstances.",
@@ -32,7 +32,7 @@ const mcatSteps = [
   }
 ];
 
-const appSteps = [
+export const appSteps = [
   {
     title: "Sign Up",
     content: "You will be matched to a Sensei based on your unique needs and experiences.",
