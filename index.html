@@ -1,11 +1,151 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MedSensei site: before and after</title>
-<style>body{font-family:-apple-system,Inter,sans-serif;margin:0;background:#f8fafc;color:#0f172a}main{max-width:52rem;margin:0 auto;padding:2rem 1.25rem}h1{font-size:1.6rem;margin:0 0 .5rem}p{line-height:1.5;color:#334155}ul{color:#334155;line-height:1.5}.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1.5rem}a.card{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1.25rem;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06)}a.card:hover{border-color:#2563eb}a.card img{width:100%;border-radius:.6rem;border:1px solid #e2e8f0;margin:0 0 .9rem}a.card h2{font-size:1.15rem;margin:0 0 .4rem}a.card p{margin:0 0 .6rem;font-size:.95rem}a.card .btn{display:inline-block;background:#2563eb;color:#fff;border-radius:2rem;padding:.5rem 1.1rem;font-weight:600}.live h2{color:#64748b}</style></head>
-<body><main><h1>MedSensei website: before and after</h1>
-<p>Same design, same content, cleaned up. Open both on your phone and click around.</p>
-<div class="grid">
-<a class="card live" href="https://medsensei.co"><img src="/website-dev/shots/live.jpg" alt="Live site, home page on a phone"><h2>Before: medsensei.co today</h2><p>What is live right now.</p><span class="btn" style="background:#64748b">Open the live site</span></a>
-<a class="card" href="/website-dev/polish/"><img src="/website-dev/shots/polish.jpg" alt="Cleaned-up site, home page on a phone"><h2>After: the cleaned-up version</h2><p>Your design, tightened up. This is what pull request 3 contains.</p><span class="btn">Open the new version</span></a>
-</div>
-<p>What changed:</p>
-<ul><li>Loads fast on a phone: images are 264 KB instead of 23 MB, the Sensei Cycle graphic 85 KB instead of 1.5 MB</li><li>Hero fits any screen and has two buttons: Sign Up and See how it works</li><li>Nav shows the current page, the phone menu has full-width rows and the Sign Up pill</li><li>Headings scale down on phones</li><li>Team page in two sections, Leadership and Senseis, with Sasha added as Technical Sensei</li><li>Sign up: pick a track and the Google Form opens right on the page</li><li>Footer with page links, the nonprofit disclosure and copyright</li><li>Clean URLs (medsensei.co/team instead of /#/team); old links still work</li></ul>
-</main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedSensei website: your decisions</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --blue:#2563eb; --dark:#1d4ed8; --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --bg:#f8fafc; --yellow:#fbbf24; }
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.55 -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg) }
+  header { background:var(--blue); color:#fff; padding:1.5rem 1.25rem }
+  header h1 { margin:0 0 .4rem; font-size:1.6rem }
+  header p { margin:0; opacity:.92; max-width:60rem }
+  main { max-width:72rem; margin:0 auto; padding:1.25rem }
+  .how { background:#fff; border:1px solid var(--line); border-radius:.75rem; padding:1rem 1.25rem; margin-bottom:1.5rem }
+  .how ol { margin:.4rem 0 0; padding-left:1.25rem } .how li { margin:.2rem 0 }
+  h2 { font-size:1.3rem; margin:1.75rem 0 .5rem } h2 small { font-weight:400; color:var(--muted); font-size:.95rem }
+  .item { background:#fff; border:1px solid var(--line); border-radius:.75rem; padding:1rem 1.25rem; margin:.75rem 0; display:grid; grid-template-columns:2.2rem 1fr auto; gap:.75rem 1rem; align-items:start }
+  .n { width:2.2rem; height:2.2rem; border-radius:50%; background:var(--blue); color:#fff; font-weight:700; display:grid; place-items:center }
+  .item h3 { margin:0 0 .2rem; font-size:1.05rem } .item p { margin:0; color:var(--muted) }
+  .links { margin-top:.4rem; font-size:.95rem } .links a { color:var(--dark); font-weight:600; margin-right:1rem }
+  .pick { display:flex; gap:.25rem; background:var(--line); border-radius:999px; padding:.2rem; white-space:nowrap }
+  .pick label { padding:.4rem .9rem; border-radius:999px; cursor:pointer; font-weight:600; color:var(--muted) }
+  .pick input { display:none } .pick input:checked + span { display:block } .pick label:has(input:checked) { background:#fff; color:var(--dark); box-shadow:0 1px 4px rgba(0,0,0,.15) }
+  .shots { grid-column:2 / span 2; display:grid; grid-template-columns:1fr 1fr; gap:.75rem }
+  .shots figure { margin:0 } .shots img { width:100%; border:1px solid var(--line); border-radius:.5rem; display:block }
+  .shots figcaption { font-size:.85rem; color:var(--muted); margin-top:.25rem }
+  .note { grid-column:2 / span 2; font-size:.95rem }
+  textarea.note { width:100%; min-height:3rem; border:1px solid var(--line); border-radius:.5rem; padding:.5rem; font:inherit }
+  .live { background:#fff; border:1px solid var(--line); border-radius:.75rem; padding:1rem 1.25rem; margin:1rem 0 }
+  .live .bar { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; margin-bottom:.75rem }
+  .live .bar a { color:var(--dark); font-weight:600 }
+  iframe { width:100%; height:42rem; border:1px solid var(--line); border-radius:.5rem; background:#fff }
+  .send { background:#fff; border:2px solid var(--blue); border-radius:.75rem; padding:1.25rem; margin:2rem 0 }
+  button.big { background:var(--yellow); border:0; border-radius:.6rem; padding:.8rem 1.4rem; font:inherit; font-weight:700; cursor:pointer }
+  button.big:hover { filter:brightness(.95) }
+  pre { background:var(--bg); border:1px solid var(--line); border-radius:.5rem; padding:.75rem; white-space:pre-wrap; font-size:.9rem }
+  @media (max-width: 40rem) { .item { grid-template-columns:2.2rem 1fr } .pick { grid-column:2 } .shots, .note { grid-column:2 } .shots { grid-template-columns:1fr } iframe { height:36rem } }
+</style>
+</head>
+<body>
+<header>
+  <h1>MedSensei website: your decisions</h1>
+  <p>Every change Sasha's side made is listed below as one item. Mark each one Keep or Drop, add a note if you want, then press the button at the bottom to copy your decisions and paste them into GitHub. Nothing here changes the live site.</p>
+</header>
+<main>
+  <section class="how">
+    <strong>How this works</strong>
+    <ol>
+      <li>Items 1 to 13 are pull request 3 (medsensei6/website-dev, PR 3). They are already built and previewed. Use the Before and After links on each.</li>
+      <li>Items 14 to 16 are the revamp (branch revamp on SashaLawrence13/website-dev). Switch each one New or Old and the live preview below them changes right away.</li>
+      <li>Press "Copy my decisions", then paste the text as a comment on PR 3. Anything marked Drop gets removed before merge; anything marked Keep stays.</li>
+    </ol>
+  </section>
+
+  <h2>Pull request 3 <small>the clean-up of the current design. Before = medsensei.co today. After = the preview.</small></h2>
+  <div id="pr3"></div>
+
+  <h2>Revamp <small>a bigger visual change on top of PR 3. Flip a switch and look at the preview underneath.</small></h2>
+  <div id="revamp"></div>
+
+  <section class="live">
+    <div class="bar">
+      <strong>Live preview with your switches applied</strong>
+      <a id="openHome" href="revamp/" target="_blank" rel="noopener">Open home in a new tab</a>
+      <a id="openProcess" href="revamp/process" target="_blank" rel="noopener">Open Process in a new tab</a>
+      <a href="polish/" target="_blank" rel="noopener">PR 3 preview alone</a>
+      <a href="https://medsensei.co" target="_blank" rel="noopener">Live site today</a>
+    </div>
+    <iframe id="frame" src="revamp/" title="Preview"></iframe>
+  </section>
+
+  <section class="send">
+    <h2 style="margin-top:0">Send your decisions</h2>
+    <p>Press the button, then paste into a comment on <a href="https://github.com/medsensei6/website-dev/pull/3" target="_blank" rel="noopener">PR 3</a>. The text is written so ChatGPT or a person can act on it line by line.</p>
+    <button class="big" id="copy">Copy my decisions</button> <span id="copied"></span>
+    <pre id="out"></pre>
+  </section>
+</main>
+<script>
+const PR3 = [
+  ["Clean URLs", "medsensei.co/process instead of medsensei.co/#/process. Old # links still redirect. One HTML page per route plus sitemap.xml.", "https://medsensei.co/#/process", "polish/process"],
+  ["Error page instead of a blank screen", "If a script fails, a plain message and a link home show instead of white.", null, null],
+  ["Content in plain files", "Team members, sign-up cards and FAQ live in three small files; the README says what to edit where.", "https://github.com/medsensei6/website-dev/blob/main/README.md", "https://github.com/SashaLawrence13/website-dev/blob/polish/README.md"],
+  ["Hero sizing and two buttons", "Same photo and centered copy; height fits the screen; Sign Up plus See how it works; softer top shading.", "https://medsensei.co/", "polish/"],
+  ["Navigation", "Active page underlined; hamburger animates to an X; phone menu rows full width with the Sign Up pill.", "https://medsensei.co/", "polish/"],
+  ["Phone fit", "Headings scale to the screen; testimonial cards and the Sensei Cycle diagram fit a 390 px phone; the diagram opens full size on tap.", "https://medsensei.co/", "polish/"],
+  ["Team page", "Leadership and Senseis sections, centered photos, LinkedIn hint, initials when a photo is missing, Sasha listed as Technical Sensei.", "https://medsensei.co/#/team", "polish/team"],
+  ["Sign-up page", "Three cards from one file; the chosen Google Form opens on the page with a new-tab fallback. Sensei form URL still needed from you.", "https://medsensei.co/#/signup", "polish/signup"],
+  ["Footer", "Page links, nonprofit disclosure and copyright.", "https://medsensei.co/", "polish/"],
+  ["Accessibility", "Keyboard focus rings, skip link, reduced-motion support, safe-area padding for notched phones.", null, "polish/"],
+  ["Speed", "Sensei Cycle as an 85 KB image instead of 1.5 MB; fonts served from the site, no Google requests; pages load as small chunks.", "https://medsensei.co/", "polish/"],
+  ["Search data", "FAQ and article pages carry structured data for Google rich results, generated at build time.", null, "polish/faq"],
+  ["Checks and automatic deploy", "npm run check verifies images, links and pages; every push to main builds and publishes to gh-pages by itself.", null, "https://github.com/SashaLawrence13/website-dev/blob/polish/.github/workflows/deploy.yml"],
+];
+const REVAMP = [
+  ["hero", "New homepage hero", "Yellow nonprofit pill, headline 'Get into medical school with a mentor who just did it', one-line summary, Sign up free, three proof chips.", "shots/hero-before.jpg", "shots/hero-after.jpg"],
+  ["offer", "'Pick the help you need' cards under the hero", "One card each for Application Guidance, MCAT Support and Apply to Be a Sensei, each linking straight to its sign-up form.", null, "shots/offer-after.jpg"],
+  ["process", "Process page as a timeline", "Application / MCAT strategy tabs, every step open at once with icon, number, text and links, sign-up band at the end. Replaces the circle of bubbles.", "shots/process-before.jpg", "shots/process-after.jpg"],
+];
+const saved = JSON.parse(localStorage.getItem("msDecisionsPage") || "{}");
+const flags = JSON.parse(localStorage.getItem("msDecisions") || "{}");
+function pick(name, a, b, cur) {
+  return `<div class="pick"><label><input type="radio" name="${name}" value="${a[0]}" ${cur===a[0]?"checked":""}>${a[1]}</label><label><input type="radio" name="${name}" value="${b[0]}" ${cur===b[0]?"checked":""}>${b[1]}</label></div>`;
+}
+let html = "";
+PR3.forEach((it, i) => {
+  const n = i + 1, key = "pr3-" + n;
+  html += `<div class="item"><div class="n">${n}</div><div><h3>${it[0]}</h3><p>${it[1]}</p><div class="links">${it[2]?`<a href="${it[2]}" target="_blank" rel="noopener">Before</a>`:""}${it[3]?`<a href="${it[3]}" target="_blank" rel="noopener">After</a>`:""}</div></div>${pick(key, ["keep","Keep"], ["drop","Drop"], saved[key] || "keep")}<textarea class="note" data-key="${key}-note" placeholder="Note for Sasha (optional)">${saved[key+"-note"]||""}</textarea></div>`;
+});
+document.getElementById("pr3").innerHTML = html;
+html = "";
+REVAMP.forEach((it, i) => {
+  const n = PR3.length + i + 1, key = it[0];
+  const cur = flags[key] === "old" || flags[key] === "drop" ? "old" : "new";
+  html += `<div class="item"><div class="n">${n}</div><div><h3>${it[1]}</h3><p>${it[2]}</p></div>${pick("rv-"+key, ["new","New"], ["old", it[3]?"Old":"Leave out"], cur)}<div class="shots">${it[3]?`<figure><img src="${it[3]}" alt=""><figcaption>Before (PR 3)</figcaption></figure>`:""}<figure><img src="${it[4]}" alt=""><figcaption>After (revamp)</figcaption></figure></div><textarea class="note" data-key="rv-${key}-note" placeholder="Note for Sasha (optional)">${saved["rv-"+key+"-note"]||""}</textarea></div>`;
+});
+document.getElementById("revamp").innerHTML = html;
+function state() {
+  const s = {};
+  document.querySelectorAll("input[type=radio]:checked").forEach(r => s[r.name] = r.value);
+  document.querySelectorAll("textarea.note").forEach(t => { if (t.value.trim()) s[t.dataset.key] = t.value.trim(); });
+  return s;
+}
+function applyFlags(reload) {
+  const s = state(), f = {};
+  f.hero = s["rv-hero"] === "old" ? "old" : "new";
+  f.offer = s["rv-offer"] === "old" ? "drop" : "keep";
+  f.process = s["rv-process"] === "old" ? "old" : "new";
+  localStorage.setItem("msDecisions", JSON.stringify(f));
+  localStorage.setItem("msDecisionsPage", JSON.stringify(s));
+  if (reload) { const fr = document.getElementById("frame"); fr.src = fr.src; }
+}
+document.addEventListener("change", e => applyFlags(e.target.type === "radio" && e.target.name.startsWith("rv-")));
+document.addEventListener("input", () => applyFlags(false));
+document.getElementById("copy").onclick = async () => {
+  const s = state(); const d = new Date().toISOString().slice(0,10);
+  const lines = [`Vik's decisions on the MedSensei website, ${d}. Repo medsensei6/website-dev. Items 1-13 are PR 3; items 14-16 are branch revamp on SashaLawrence13/website-dev.`, ""];
+  PR3.forEach((it, i) => { const k = "pr3-"+(i+1); lines.push(`${i+1}. ${it[0]}: ${(s[k]||"keep").toUpperCase()}${s[k+"-note"]?" (note: "+s[k+"-note"]+")":""}`); });
+  REVAMP.forEach((it, i) => { const k = "rv-"+it[0]; const v = s[k]==="old" ? (it[3]?"OLD VERSION":"LEAVE OUT") : "NEW VERSION"; lines.push(`${PR3.length+i+1}. ${it[1]}: ${v}${s[k+"-note"]?" (note: "+s[k+"-note"]+")":""}`); });
+  lines.push("", "Next: Sasha removes every DROP / OLD / LEAVE OUT item, republishes the preview, and comments on PR 3 when it is ready to merge.");
+  const text = lines.join("\n");
+  document.getElementById("out").textContent = text;
+  try { await navigator.clipboard.writeText(text); document.getElementById("copied").textContent = "Copied. Now paste it on PR 3."; }
+  catch { document.getElementById("copied").textContent = "Select the text below and copy it."; }
+};
+applyFlags(false);
+</script>
+</body>
+</html>
