@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { appSteps, mcatSteps } from "../components/ProcessFlow";
+import ProcessFlow, { appSteps, mcatSteps } from "../components/ProcessFlow";
+import { flags } from "../decisions";
 
 const TRACKS = [
   { key: "app", label: "Application", steps: appSteps, intro: "From sign up to acceptance, one Sensei stays with you the whole cycle." },
@@ -10,6 +11,7 @@ const TRACKS = [
 export default function Process() {
   const [key, setKey] = useState("app");
   const track = TRACKS.find((t) => t.key === key);
+  if (flags.process === "old") return <div className="process-page"><ProcessFlow /></div>;
   return (
     <div className="process-page process-revamp">
       <header className="process-head">
