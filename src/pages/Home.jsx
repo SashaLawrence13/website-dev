@@ -2,36 +2,11 @@ import { Link } from "react-router-dom";
 import SignUp from "./SignUp";
 import { TESTIMONIALS } from "../data/team";
 import { SIGNUP_OPTIONS, asset } from "../config";
-import { flags } from "../decisions";
-
-function OldHero() {
-  return (
-    <section className="hero">
-      <img src={asset("/hero.webp")} alt="" className="hero-image" fetchPriority="high" decoding="async" />
-      <div className="hero-overlay"></div>
-      <div className="hero-gradient"></div>
-      <div className="hero-content hero-content-old">
-        <h1 className="hero-brand"><span className="brand">MedSensei</span></h1>
-        <h2>Equitable Application Advising</h2>
-        <p className="hero-subtitle">
-          Personalized guidance for aspiring physicians.
-          <br />
-          Navigate medical school applications with expert, human support.
-        </p>
-        <div className="hero-actions">
-          <Link to="/signup" className="cta-button">Sign Up, it's free</Link>
-          <Link to="/process" className="ghost-button">See how it works</Link>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export default function Home() {
   return (
     <div className="home">
       {/* HERO */}
-      {flags.hero === "old" ? <OldHero /> : (
       <section className="hero">
         <img src={asset("/hero.webp")} alt="" className="hero-image" fetchPriority="high" decoding="async" />
         <div className="hero-overlay"></div>
@@ -54,10 +29,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
-      )}
 
       {/* WHAT YOU GET */}
-      {flags.offer !== "drop" && (
       <section className="offer-strip" aria-labelledby="offer-heading">
         <h2 id="offer-heading">Pick the help you need</h2>
         <div className="offer-grid">
@@ -73,7 +46,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-      )}
 
       {/* MISSION */}
       <div className="mission-container">
