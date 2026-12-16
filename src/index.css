@@ -332,14 +332,15 @@ img {
 }
 
 .cta-button {
-  background-color: var(--color-accent-yellow);
-  color: var(--color-text-primary);
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  background-color: var(--color-primary-blue);
+  color: #fff;
+  border: 2px solid var(--color-primary-blue);
+  box-shadow: none;
 }
 
 .cta-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
 }
 
 /* =====================
@@ -1241,17 +1242,12 @@ footer {
    REVAMP: HERO + OFFER STRIP
 ===================== */
 .hero-content { max-width: 56rem; }
-.hero-pill {
-  display: inline-block;
-  padding: 0.4rem 0.95rem;
-  margin-bottom: 1.25rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--color-text-heading);
-  background: var(--color-accent-yellow);
-  text-shadow: none;
+.hero-note {
+  margin: 1.1rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 .hero h1 {
   font-size: clamp(2.1rem, 5vw, 3.6rem);
@@ -1260,7 +1256,7 @@ footer {
   margin: 0 auto 1.1rem;
   max-width: 18ch;
 }
-.hero p.hero-subtitle { max-width: 40rem; margin-bottom: 1.75rem; }
+.hero p.hero-subtitle { max-width: 40rem; margin: 0 auto 1.75rem; }
 .hero-proof {
   list-style: none;
   padding: 0;
@@ -1281,7 +1277,7 @@ footer {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
-.hero-proof li::before { content: "✓ "; color: var(--color-accent-yellow); }
+.hero-proof li::before { content: "✓ "; color: var(--color-primary-light); }
 
 .offer-strip {
   background: var(--color-bg-footer);

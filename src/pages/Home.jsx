@@ -12,7 +12,6 @@ export default function Home() {
         <div className="hero-overlay"></div>
         <div className="hero-gradient"></div>
         <div className="hero-content">
-          <span className="hero-pill">501(c)(3) nonprofit · Always free</span>
           <h1>Get into medical school with a mentor who just did it.</h1>
           <p className="hero-subtitle">
             Free 1:1 advising for the whole application: school list, essays, secondaries,
@@ -22,6 +21,7 @@ export default function Home() {
             <Link to="/signup" className="cta-button">Sign up free</Link>
             <Link to="/process" className="ghost-button">See how it works</Link>
           </div>
+          <p className="hero-note">A 501(c)(3) nonprofit. Always free.</p>
           <ul className="hero-proof">
             <li>Matched with your own Sensei</li>
             <li>Essays, school list, interviews</li>
